@@ -39,6 +39,9 @@
     var byW, byH = Infinity;
     if (desk) {   /* на компьютере имя вверху слева, до арки (68 % ширины) и выше дюн (75 % высоты) */
       byW = 100 * (innerWidth * 0.68 - parseFloat(cs.paddingLeft)) / widest;
+      /* 2026-12-05: и не заходит под ноги Марины на первом экране — ноги на рисунке начинаются на 39 % его ширины (сцена перевёрнута, поэтому считаем от левого края рисунка; рисунок сдвинут на половину ширины к центру) */
+      var fig = $('.hero .bumaga');
+      if (fig && fig.offsetWidth) byW = Math.min(byW, 100 * (fig.offsetLeft - fig.offsetWidth * 0.5 + fig.offsetWidth * 0.39 - 28 - parseFloat(cs.paddingLeft)) / widest);
       byH = (H * 0.75 - parseFloat(cs.paddingTop) - (cp0 ? cp0.offsetHeight : 0) - H * 0.035) / (lines.length * 0.86);
     } else {
       /* 2026-12-05: на телефоне имя не заходит на фигуру — оно занимает не больше 36 % сцены, Марина висит над ним целиком */
