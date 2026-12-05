@@ -172,6 +172,9 @@ html.bez-dvizheniya .sp .lay.r{clip-path:inset(0 0 0 50%)}
   .hero .copy{top:auto;bottom:0;transform:none;left:0;right:0;max-width:none;padding:18px var(--m) calc(18px + env(safe-area-inset-bottom));background:var(--paper)}
   .hero .cta{margin-top:var(--s2)}
   .hero .cta .btn{flex:1}
+  /* 2026-12-05: кнопка и ссылка в одну строку, если влезают — фигуре Марины больше места */
+  .hero .cta{column-gap:18px}
+  .hero .cta .btn{width:auto;flex:1 1 auto;padding:0 22px}
   .hero .hint{display:none}
   .start .grid{grid-template-columns:1fr}
   .mostik .fig{width:72vw;top:calc(75svh - .70 * 72vw / .5472)}
@@ -223,7 +226,7 @@ html[data-appl] .mostik .fig .appl{transform:translateY(3%) scale(.6);transform-
 .logo-t{transition:opacity .35s ease,transform .35s ease}
 html.na-glavnom .logo-t{opacity:0;transform:translateX(-6px);pointer-events:none}
 @media (max-width:900px){
-  html[data-grafika="derevo"] .hero .bumaga{top:3%;height:96%}
+  html[data-grafika="derevo"] .hero .bumaga{top:var(--nh,3%);height:calc(99% - var(--nh,3%))}
 }
 .grain{display:none}
 html[data-stil="sw"] .grain{display:block;position:fixed;inset:-40px;z-index:65;pointer-events:none;background-image:var(--grain);background-size:180px 180px;opacity:.55;animation:grain 2.4s steps(4) infinite}

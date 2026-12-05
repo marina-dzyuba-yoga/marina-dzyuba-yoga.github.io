@@ -29,6 +29,7 @@
   function fitName() {
     var name = $('.hero .name'); if (!name) return;
     var hero = $('.hero'), cp0 = $('.hero .copy');
+    if (!desk && cp0) hero.style.setProperty('--cb', cp0.offsetHeight + 'px');
     var lines = $$('.fit', name), H = name.clientHeight, cs = getComputedStyle(name), widest = 0;
     lines.forEach(function (s) {
       s.style.setProperty('--fs', '100px');
@@ -40,11 +41,13 @@
       byW = 100 * (innerWidth * 0.68 - parseFloat(cs.paddingLeft)) / widest;
       byH = (H * 0.75 - parseFloat(cs.paddingTop) - (cp0 ? cp0.offsetHeight : 0) - H * 0.035) / (lines.length * 0.86);
     } else {
+      /* 2026-12-05: на телефоне имя не заходит на фигуру — оно занимает не больше 36 % сцены, Марина висит над ним целиком */
       byW = 100 * name.clientWidth * 0.92 / widest;
-      if (cp0) hero.style.setProperty('--cb', cp0.offsetHeight + 'px');
+      byH = (H * 0.36 - parseFloat(cs.paddingTop)) / (lines.length * 0.95);
     }
     var fs = Math.floor(Math.min(byW, byH));
     lines.forEach(function (s) { s.style.setProperty('--fs', fs + 'px'); });
+    if (!desk) hero.style.setProperty('--nh', Math.ceil(parseFloat(cs.paddingTop) + lines.length * 0.95 * fs + 4) + 'px');
     if (desk) hero.style.setProperty('--nb', Math.round(parseFloat(cs.paddingTop) + lines.length * 0.86 * fs + H * 0.03) + 'px');
   }
   fitName();
