@@ -616,6 +616,11 @@ html[data-appl] .sp .fig{width:min(72vw,106vh)!important;bottom:calc(var(--blk) 
   html[data-most="novyj"] .mostik{height:85svh}
   html[data-most="novyj"] .mostik .m-zemlya{height:17svh}
   html[data-most="novyj"] .mostik .fig{bottom:10svh}
+  /* 2026-12-05: на невысоких экранах заголовок в 4 строки наезжал на Марину. Теперь сцена идёт сверху вниз:
+     заголовок, под ним Марина, не ближе 24 px; на высоком экране Марина прижата к «земле», как раньше */
+  html[data-most="novyj"] .mostik{height:auto;min-height:85svh;display:flex;flex-direction:column;padding-bottom:10svh}
+  html[data-most] .mostik .m-h{position:relative;top:auto;left:auto;right:auto;margin:calc(var(--blk) + 35px + var(--mk)) var(--m) 24px var(--ml)}
+  html[data-most="novyj"] .mostik .fig{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:auto 2vw 0 0}
 }
 /* 2026-12-05 — проверка мобильной версии: одна шкала шрифтов на всех ширинах, мелкие наложения, скорость.
    Роли: заголовок блока --t-big; фраза и крупная строка --t-h; подзаголовок --t-sub; строка «подпись + значение» — 14 px + 17 px */
